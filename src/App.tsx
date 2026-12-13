@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import TechCard from "./components/TechCard";
@@ -10,20 +12,28 @@ function App() {
   const [stack, setStack] = useState<Technology[]>([]);
 
   const handleAddToStack = (tech: Technology) => {
-    setStack((prev) => {
-      if (prev.some((item) => item.id === tech.id)) {
-        return prev;
-      }
-      return [...prev, tech];
-    });
+    const alreadyExists = stack.some((item) => item.id === tech.id);
+    if (alreadyExists) {
+      toast.warning(`${tech.name} is already in Your Stack.`);
+      return;
+    }
+
+    setStack((prev) => [...prev, tech]);
+    toast.success(`${tech.name} added to Your Stack.`);
   };
 
   const handleRemoveItem = (id: string) => {
+    const target = stack.find((item) => item.id === id);
     setStack((prev) => prev.filter((item) => item.id !== id));
+    if (target) {
+      toast.info(`Removed ${target.name} from Your Stack.`);
+    }
   };
 
   const handleRemoveAll = () => {
+    if (stack.length === 0) return;
     setStack([]);
+    toast.info("Cleared all technologies from Your Stack.");
   };
 
   return (
@@ -83,6 +93,8 @@ function App() {
           )}
         </section>
       </main>
+
+      <ToastContainer position="top-right" autoClose={2500} newestOnTop />
     </div>
   );
 }
