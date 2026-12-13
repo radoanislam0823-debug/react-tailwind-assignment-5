@@ -1,9 +1,19 @@
+import { useState } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import { useTechnologies } from "./hooks/useTechnologies";
+import TechCard from "./components/TechCard";
+import { useTechnologies, type Technology } from "./hooks/useTechnologies";
 
 function App() {
   const { technologies, isLoading, error } = useTechnologies();
+  const [stack, setStack] = useState<Technology[]>([]);
+
+  const handleAddToStack = (tech: Technology) => {
+    setStack((prev) => {
+      if (prev.some((item) => item.id === tech.id)) return prev;
+      return [...prev, tech];
+    });
+  };
 
   return (
     <div id="home" className="min-h-screen bg-white text-slate-900">
@@ -42,9 +52,25 @@ function App() {
           )}
 
           {!isLoading && !error && (
-            <p className="text-sm text-slate-500">
-              Loaded {technologies.length} technologies from JSON.
-            </p>
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+                {technologies.map((tech) => (
+                  <TechCard
+                    key={tech.id}
+                    tech={tech}
+                    isAdded={stack.some((item) => item.id === tech.id)}
+                    onAddToStack={handleAddToStack}
+                  />
+                ))}
+              </div>
+
+              <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-3">
+                <h3 className="text-lg font-bold text-slate-900">Your Stack</h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  {stack.length} Technology Selected
+                </p>
+              </aside>
+            </div>
           )}
         </section>
       </main>
