@@ -5,6 +5,7 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import TechCard from "./components/TechCard";
 import YourStack from "./components/YourStack";
+import Footer from "./components/Footer";
 import { useTechnologies, type Technology } from "./hooks/useTechnologies";
 
 function App() {
@@ -93,6 +94,8 @@ function App() {
           )}
         </section>
       </main>
+
+      <Footer />
 
       <ToastContainer position="top-right" autoClose={2500} newestOnTop />
     </div>
