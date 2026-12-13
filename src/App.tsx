@@ -2,6 +2,7 @@ import { useState } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import TechCard from "./components/TechCard";
+import YourStack from "./components/YourStack";
 import { useTechnologies, type Technology } from "./hooks/useTechnologies";
 
 function App() {
@@ -10,9 +11,19 @@ function App() {
 
   const handleAddToStack = (tech: Technology) => {
     setStack((prev) => {
-      if (prev.some((item) => item.id === tech.id)) return prev;
+      if (prev.some((item) => item.id === tech.id)) {
+        return prev;
+      }
       return [...prev, tech];
     });
+  };
+
+  const handleRemoveItem = (id: string) => {
+    setStack((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleRemoveAll = () => {
+    setStack([]);
   };
 
   return (
@@ -31,8 +42,7 @@ function App() {
               <span className="devstack-gradient-text">Technologies</span>
             </h2>
             <p className="mt-1 text-sm text-slate-600 sm:text-base">
-              Pick technologies across categories to assemble your ideal project
-              stack.
+              Pick technologies across categories to assemble your ideal stack.
             </p>
           </div>
 
@@ -64,12 +74,11 @@ function App() {
                 ))}
               </div>
 
-              <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-3">
-                <h3 className="text-lg font-bold text-slate-900">Your Stack</h3>
-                <p className="mt-1 text-xs text-slate-500">
-                  {stack.length} Technology Selected
-                </p>
-              </aside>
+              <YourStack
+                stack={stack}
+                onRemoveItem={handleRemoveItem}
+                onRemoveAll={handleRemoveAll}
+              />
             </div>
           )}
         </section>
