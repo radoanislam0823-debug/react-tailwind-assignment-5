@@ -1,2 +1,17 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+:root {
+  --devstack-gradient: linear-gradient(90deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+}
+
+.devstack-gradient-bg {
+  background-image: var(--devstack-gradient);
+}
+
+.devstack-gradient-text {
+  background-image: var(--devstack-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
